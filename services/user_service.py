@@ -1,31 +1,15 @@
-from database import get_connection
+from database import db
+from models.user import User
 
 def create_user(name):
 
-    conn = get_connection()
-    cursor = conn.cursor()
+    user = User(name=name)
 
-    cursor.execute(
-    "INSERT INTO users (name) VALUES (?)",
-        (name,)
-    )
+    db.session.add(user)
+    db.session.commit()
 
-    conn.commit()
-    user_id = cursor.lastrowid
-
-    conn.close()
-
-    return {"id": user_id, "name":name}
+    return user
 
 def get_users():
+    return User.query.all()
 
-    conn = get_connection()
-    cursor = conn.cursor()
-
-    cursor.execute("SELECT * FROM users")
-
-    rows = cursor.fetchall()
-
-    conn.close()
-
-    return [dict(row) for row in rows]
