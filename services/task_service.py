@@ -1,26 +1,19 @@
-from database import get_connection
-from datetime import datetime
+from models.task import Task
+from database import db
 
 def create_task(data):
 
-    conn = get_connection()
-    cursor = conn.cursor()
+    task = Task(
+        title=data['title'],
+        description=data['description'],
+        status=data['status']
+    )
 
-    cursor.execute("""
-        INSERT INTO tasks (title, description, completed, created_at, user_id)
-        VALUES (?, ?, ?, ?, ?)
-    """, (
-        data["title"],
-        data.get("description", ""),
-        0,
-        datetime.now().isoformat(),
-        data["user_id"]
-    ))
+    db.session.add(task)
+    db.session.commit()
 
-    conn.commit()
+    return task
 
-    task_id = cursor.lastrowid
+def get_tasks():
 
-    conn.close()
-
-    return {"id": task_id}
+    return Task.query.all()

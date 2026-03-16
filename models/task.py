@@ -1,9 +1,19 @@
-def task_to_dict(row):
-    return {
-        "id": row["id"],
-        "title": row["title"],
-        "description": row["description"],
-        "completed": row["completed"],
-        "created_at": row["created_at"],
-        "user_id": row["user_id"]
-    }
+from database import db
+from datetime import datetime
+
+class Task(db.Model):
+
+    __tablename__ = "tasks"
+
+    id = db.Column(db.Integer, primary_key=True)
+
+    title = db.Column(db.String(200), nullable=False)
+    description = db.Column(db.String(500))
+    completed = db.Column(db.Boolean, default=False)
+
+    created_at = db.Column(db.DateTime, default=datetime.utcnow)
+
+    user_id = db.Column(
+        db.Integer,
+        nullable=False
+    )

@@ -1,4 +1,4 @@
-from services.task_service import create_task, get_all_tasks
+from services.task_service import create_task, get_tasks
 from utils.responses import success_response, error_response
 from flask import Blueprint, request
 
@@ -6,7 +6,7 @@ from flask import Blueprint, request
 # Cria o Blueprint
 task_bp = Blueprint("tasks", __name__)
 
-@task_bp.routes("/tasks", methods=["POST"])
+@task_bp.route("/tasks", methods=["POST"])
 def create():
     data = request.get_json()
 
@@ -21,4 +21,11 @@ def create():
     if error:
         return error_response(error, 404)
 
-    return success_response(task, 201)
+    return success_response(
+        {
+            "id": task.id,
+            "title": task.title,
+            "description": task.description
+        },
+        201
+    )
