@@ -16,16 +16,30 @@ def create():
     if "user_id" not in data:
         return error_response("user_id is required", 400)
 
-    task, error = create_task(data)
-
-    if error:
-        return error_response(error, 404)
+    task = create_task(data)
 
     return success_response(
         {
             "id": task.id,
             "title": task.title,
-            "description": task.description
+            "description": task.description,
+            "completed": task.completed,
+            "user_id": task.user_id
         },
         201
     )
+
+
+@task_bp.route("/tasks", methods=["GET"])
+def list_tasks():
+    tasks = get_tasks()
+    data = [
+        {
+            "id": task.id,
+            "title": task.title,
+            "description": task.description,
+            "completed": task.completed,
+            "user_id": task.user_id
+        } for task in tasks
+    ]
+    return success_response(data)

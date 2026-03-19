@@ -6,7 +6,8 @@ def create_task(data):
     task = Task(
         title=data['title'],
         description=data['description'],
-        status=data['status']
+        completed= data.get("completed", False),
+        user_id=data['user_id']
     )
 
     db.session.add(task)

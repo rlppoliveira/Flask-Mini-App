@@ -1,12 +1,14 @@
-#sqalchemy database model for user
 from database import db
 
 class User(db.Model):
-    _tablename__ = "users"
+
+    __tablename__ = "users"
 
     id = db.Column(db.Integer, primary_key=True)
-    name = db.Column(db.String(100), unique=True, nullable=False)
+    name = db.Column(db.String(100), nullable=False)
 
-    tasks = db.relationship("Task", backref="user", lazy=True)
-
-    
+    tasks = db.relationship(
+        "Task",
+        backref="user",
+        lazy=True
+    )
