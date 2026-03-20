@@ -1,30 +1,31 @@
 from flask import Blueprint, request
+from models import task
 from utils.responses import success_response, error_response
 from services.user_service import create_user, get_users
-from models.user import User   # ✅ import correto
+from models.user import User  
+from database import db 
 
 user_bp = Blueprint("users", __name__)
 
 
-# -------------------------
+
 # CREATE USER
 # -------------------------
 @user_bp.route("/users", methods=["POST"])
 def create_user_route():
     data = request.get_json()
 
-    if not data or "name" not in data or not data["name"].strip():
+    if not data:
+        return error_response("Invalid JSON data", 400)
+
+    if "name" not in data or not data["name"].strip():
         return error_response("Name is required", 400)
 
     user = create_user(data["name"])
 
-    return success_response({
-        "id": user.id,
-        "name": user.name
-    }, 201)
+    return success_response(user.to_dict(), 201)
 
 
-# -------------------------
 # GET ALL USERS
 # -------------------------
 @user_bp.route("/users", methods=["GET"])
@@ -32,40 +33,61 @@ def list_users():
 
     users = get_users()
 
-    data = [
-        {
-            "id": user.id,
-            "name": user.name
-        }
-        for user in users
-    ]
-
-    return success_response(data)
+    return success_response([user.to_dict() for user in users])
 
 
+# UPDATE USERS
 # -------------------------
-# GET TASKS BY USER (ORM 🔥)
+@user_bp.route("/user/<int:user_id>", methods=["PUT"])
+def upate(user_id):
+
+    data = request.get_json()
+
+    if not data:
+        return error_response("Invalid JSON ", 400)
+        
+    user = User.query.get(user_id)
+
+    if not user:
+        return error_response("User not found", 404)
+    
+    if "name" in data and not data["name"].strip():
+        return error_response("Name cannot be empty", 400)
+    
+    if "name" in data:
+        user.name = data["name"]
+
+    db.session.commit()
+
+    return success_response(user.to_dict())
+
+
+# DELETE USERS
+# -------------------------
+@user_bp.route("/user/<int:user_id>", methods=["DELETE"])
+def delete(user_id):
+
+    user = User.query.get(user_id)
+
+    if not user:
+        return error_response("user not found", 404)
+    
+    db.session.delete(user)
+    db.session.commit()
+
+    return "", 204
+
+
+
+
+# GET TASKS BY USER 
 # -------------------------
 @user_bp.route("/users/<int:user_id>/tasks", methods=["GET"])
 def get_user_tasks(user_id):
-
-    # versão moderna (opcional, mas melhor)
-    # from database import db
-    # user = db.session.get(User, user_id)
 
     user = User.query.get(user_id)  # ✔️ funciona perfeitamente
 
     if not user:
         return error_response("User not found", 404)
 
-    data = [
-        {
-            "id": task.id,
-            "title": task.title,
-            "description": task.description,
-            "completed": task.completed
-        }
-        for task in user.tasks
-    ]
-
-    return success_response(data)
+    return success_response([task.to_dict() for task in user.tasks])

@@ -10,5 +10,12 @@ class User(db.Model):
     tasks = db.relationship(
         "Task",
         backref="user",
+        cascade= "all, delete",
         lazy=True
     )
+
+def to_dict(self):
+    return {
+        "id": self.id,
+        "name": self.name
+    }

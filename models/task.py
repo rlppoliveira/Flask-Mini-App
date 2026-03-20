@@ -18,3 +18,13 @@ class Task(db.Model):
         db.ForeignKey("users.id"),  
         nullable=False
     )
+
+def to_dict(self):
+    return {
+        "id": self.id,
+        "title": self.title,
+        "description": self.description,
+        "completed": self.completed,
+        "created_at": self.created_at.isoformat(),
+        "user_id": self.user_id
+    }
