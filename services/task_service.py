@@ -1,9 +1,9 @@
-from models.task import Task
+from models.book import Book
 from database import db
 
 def create_task(data):
 
-    task = Task(
+    task = Book(
         title=data['title'],
         description=data['description'],
         completed= data.get("completed", False),
@@ -17,4 +17,4 @@ def create_task(data):
 
 def get_tasks():
 
-    return Task.query.all()
+    return Book.query.all()
