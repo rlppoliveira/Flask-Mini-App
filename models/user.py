@@ -7,13 +7,8 @@ class User(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     name = db.Column(db.String(100), nullable=False)
 
-    tasks = db.relationship(
-        "Task",
-        backref="user",
-        cascade= "all, delete",
-        lazy=True
-    )
-
+    books = db.relationship("Book", backref="user", lazy=True)
+    
     borrows = db.relationship("Borrow", backref="user", lazy=True)
     reviews = db.relationship("Review", backref="user", lazy=True)
 

@@ -7,7 +7,7 @@ class Review(db.Model):
     id = db.Column(db.Integer, primary_key=True)
 
     user_id = db.Column(
-        db.integer,
+        db.Integer,
         db.ForeignKey("users.id"),
         nullable=False
     )

@@ -17,10 +17,10 @@ book_bp = Blueprint("books", __name__)
 def create():
     data = request.get_json()
 
-    if not data:
+    if  data:
         return error_response("Invalid JSON data", 400)
     
-    if not "title" not in data or not data["title"].strip():
+    if  "title" not in data or not data["title"].strip():
         return error_response("Title is required", 400)
 
     if "user_id" not in data:
@@ -65,7 +65,7 @@ def update(book_id):
     if not book:
         return error_response("book not found", 404)
     
-    if "title" in data and data["title"].strip():
+    if "title" in data and not data["title"].strip():
         return error_response("Title cannot be empty", 400)
 
     if "title" in data:
@@ -77,7 +77,7 @@ def update(book_id):
     if "author" in data:
         book.author = data["author"]
     
-    return success_response(book.to.dict())
+    return success_response(book.to_dict())
 
 # DELETE book
 # -------------------------

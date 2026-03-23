@@ -12,14 +12,19 @@ class Book(db.Model):
     available = db.Column(db.Boolean, default=True)
     created_at = db.Column(db.DateTime, default=datetime.now)
 
+    user_id = db.Column(db.Integer, db.ForeignKey("users.id"), nullable=False)
+
     borrows = db.relationship("Borrow", backref="book", lazy=True)
     reviews = db.relationship("Review", backref="book", lazy=True)
 
-def to_dict(self):
-    return {
-        "id": self.id,
-        "title": self.title,
-        "author": self.author,
-        "description": self.description,
-        "available": self.available
-    }
+    def to_dict(self):
+        return {
+            "id": self.id,
+            "title": self.title,
+            "author": self.author,
+            "description": self.description,
+            "available": self.available,
+            "created_at": self.created_at.isoformat(),
+            "user_id": self.user_id
+
+        }

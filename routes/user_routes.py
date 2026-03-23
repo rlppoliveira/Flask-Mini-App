@@ -80,14 +80,14 @@ def delete(user_id):
 
 
 
-# GET TASKS BY USER 
+# GET books BY USER 
 # -------------------------
-@user_bp.route("/users/<int:user_id>/tasks", methods=["GET"])
-def get_user_tasks(user_id):
+@user_bp.route("/users/<int:user_id>/books", methods=["GET"])
+def get_user_books(user_id):
 
     user = User.query.get(user_id)  # ✔️ funciona perfeitamente
 
     if not user:
         return error_response("User not found", 404)
 
-    return success_response([task.to_dict() for task in user.tasks])
+    return success_response([book.to_dict() for book in user.books])

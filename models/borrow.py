@@ -32,9 +32,12 @@ class Borrow(db.Model):
     def to_dict(self):
         return {
             "id": self.id,
+            "title": self.title,
+            "author": self.author,
             "user_id": self.user_id,
             "book_id": self.book_id,
             "borrow_at": self.borrow_at.isoformat(),
-            "return_at": self.return_at.isoformat() if self.return_at else None
+            "return_at": self.return_at.isoformat() if self.return_at else None,
+                  
         }
     
