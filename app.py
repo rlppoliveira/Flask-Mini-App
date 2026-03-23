@@ -6,7 +6,8 @@ from routes.task_routes import task_bp
 
 # IMPORTANTE: importar models
 from models.user import User
-from models.task import Task
+from models.book import Book
+from models.borrow import Borrow
 
 app = Flask(__name__)
 

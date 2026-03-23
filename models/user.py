@@ -14,8 +14,11 @@ class User(db.Model):
         lazy=True
     )
 
-def to_dict(self):
-    return {
-        "id": self.id,
-        "name": self.name
-    }
+    borrows = db.relationship("Borrow", backref="user", lazy=True)
+    reviews = db.relationship("Review", backref="user", lazy=True)
+
+    def to_dict(self):
+        return {
+            "id": self.id,
+            "name": self.name
+        }

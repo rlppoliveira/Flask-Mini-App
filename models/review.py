@@ -1,0 +1,35 @@
+from database import db
+from datetime import datetime
+
+class Review(db.Model):
+    _tablename_ = "reviews"
+
+    id = db.Column(db.Integer, primary_key=True)
+
+    user_id = db.Column(
+        db.integer,
+        db.ForeignKey("users.id"),
+        nullable=False
+    )
+
+    book_id = db.Column(
+        db.Integer,
+        db.ForeignKey("books.id"),
+        nullable=False
+    )
+
+    rating = db.Column(db.Integer, nullable=False)
+    comment = db.Column(db.String(500))
+    created_at = db.Column(db.DateTime, default=datetime.now)
+
+
+    def to_dict(self):
+        return{
+            "id": self.id,
+            "user_id": self.user_id,
+            "book_id": self.book_id,
+            "rating": self.rating,
+            "comment": self.comment,
+            "created_at": self.created_at
+        }
+    
