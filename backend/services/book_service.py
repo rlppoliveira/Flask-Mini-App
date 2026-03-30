@@ -1,5 +1,5 @@
-from models.book import Book
-from database import db
+from backend.models.book import Book
+from backend.database import db
 
 def create_book(data):
 

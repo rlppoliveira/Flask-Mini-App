@@ -1,9 +1,9 @@
-from database import db
+from backend.database import db
 from datetime import datetime
 
 class Borrow(db.Model):
     
-    _tablename_="borrows"
+    __tablename__="borrows"
 
     id = db.Column(db.Integer, primary_key=True)
     

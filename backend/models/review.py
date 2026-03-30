@@ -1,8 +1,8 @@
-from database import db
+from backend.database import db
 from datetime import datetime
 
 class Review(db.Model):
-    _tablename_ = "reviews"
+    __tablename__ = "reviews"
 
     id = db.Column(db.Integer, primary_key=True)
 

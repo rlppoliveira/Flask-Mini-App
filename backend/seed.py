@@ -1,8 +1,8 @@
-from app import app
-from database import db
-from models.user import User
-from models.book import Book
-from models.review import Review
+from backend.app import app
+from backend.database import db
+from backend.models.user import User
+from backend.models.book import Book
+from backend.models.review import Review
 
 with app.app_context():
 

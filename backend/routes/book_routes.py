@@ -1,6 +1,6 @@
 from flask import Blueprint, request
-from utils.responses import success_response, error_response
-from services.book_service import (
+from backend.utils.responses import success_response, error_response
+from backend.services.book_service import (
     create_book,
     get_books,
     get_book,

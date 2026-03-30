@@ -1,9 +1,9 @@
 from flask import Blueprint, request
-from models.book import Book
-from utils.responses import success_response, error_response
-from services.user_service import create_user, get_users
-from models.user import User  
-from database import db 
+from backend.models.book import Book
+from backend.utils.responses import success_response, error_response
+from backend.services.user_service import create_user, get_users
+from backend.models.user import User  
+from backend.database import db 
 
 user_bp = Blueprint("users", __name__)
 

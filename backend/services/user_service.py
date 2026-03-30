@@ -1,5 +1,5 @@
-from database import db
-from models.user import User
+from backend.database import db
+from backend.models.user import User
 
 def create_user(name):
 
