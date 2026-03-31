@@ -29,7 +29,7 @@ def borrow_book():
 
     active_borrow = Borrow.query.filter_by(
         book_id=book_id,
-        return_date=None
+        return_at=None
     ).first()
 
     if active_borrow:
@@ -57,13 +57,13 @@ def return_book():
 
     borrow = Borrow.query.filter_by(
         book_id=book_id,
-        return_date=None
+        return_at=None
     ).first()
 
     if not borrow:
         return error_response("This book is not currently borrowed", 404)
 
-    borrow.return_date = datetime.utcnow()
+    borrow.return_at = datetime.now()
 
     db.session.commit()
 
@@ -83,7 +83,7 @@ def get_user_borrowed_books(user_id):
 
     borrows = Borrow.query.filter_by(
         user_id=user_id,
-        return_date=None
+        return_at=None
     ).all()
 
     books = []
@@ -96,3 +96,22 @@ def get_user_borrowed_books(user_id):
         })
 
     return success_response(books)
+
+@borrow_bp.route("/borrows/book/<int:book_id>/return", methods=["PUT"])
+def return_book_restful(book_id):
+
+    borrow = Borrow.query.filter_by(
+        book_id=book_id,
+        return_at=None
+    ).first()
+
+    if not borrow:
+        return error_response("This book is not currently borrowed", 404)
+
+    borrow.return_at = datetime.utcnow()
+    db.session.commit()
+
+    return success_response({
+        "message": "Book returned successfully",
+        "borrow": borrow.to_dict()
+    })

@@ -11,11 +11,12 @@ with app.app_context():
     db.session.query(Book).delete()
     db.session.query(User).delete()
 
-    # USERS
-    user1 = User(name="Rober")
-    user2 = User(name="Ana")
+    # USERS (agora com email)
+    user1 = User(name="Rober", email="rober@example.com")
+    user2 = User(name="Ana", email="ana@example.com")
+    user3 = User(name="Claudia", email="claudia@example.com")
 
-    db.session.add_all([user1, user2])
+    db.session.add_all([user1, user2, user3])
     db.session.commit()
 
     # BOOKS (AGORA COM user_id)
@@ -31,7 +32,13 @@ with app.app_context():
         user_id=user2.id
     )
 
-    db.session.add_all([book1, book2])
+    book3 = Book(
+        title="Clarividencia e Poderes ocultos",
+        author="Morgan Housel",
+        user_id=user3.id
+    )
+
+    db.session.add_all([book1, book2, book3])
     db.session.commit()
 
     # REVIEWS
@@ -49,7 +56,14 @@ with app.app_context():
         comment="Muito bom"
     )
 
-    db.session.add_all([review1, review2])
+    review3 = Review(
+        user_id=user3.id,
+        book_id=book3.id,
+        rating=0,
+        comment="Não gostei"
+    )
+
+    db.session.add_all([review1, review2, review3])
     db.session.commit()
 
     print("Seed completed")

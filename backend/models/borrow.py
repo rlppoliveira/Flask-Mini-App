@@ -32,8 +32,8 @@ class Borrow(db.Model):
     def to_dict(self):
         return {
             "id": self.id,
-            "title": self.title,
-            "author": self.author,
+            "title": self.book.title,
+            "author": self.book.author,
             "user_id": self.user_id,
             "book_id": self.book_id,
             "borrow_at": self.borrow_at.isoformat(),

@@ -4,7 +4,7 @@ import os
 
 from backend.routes.user_routes import user_bp
 from backend.routes.book_routes import book_bp
-from backend.routes.borrow_route import borrow_bp
+from backend.routes.borrow_routes import borrow_bp
 from backend.routes.review_route import review_bp
 
 # Importar todos os models para o SQLAlchemy criar as tabelas
