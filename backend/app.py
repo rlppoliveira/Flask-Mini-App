@@ -4,6 +4,8 @@ import os
 
 from backend.routes.user_routes import user_bp
 from backend.routes.book_routes import book_bp
+from backend.routes.borrow_route import borrow_bp
+from backend.routes.review_route import review_bp
 
 # Importar todos os models para o SQLAlchemy criar as tabelas
 from backend.models.user import User
@@ -30,7 +32,8 @@ db.init_app(app)
 # Registar rotas
 app.register_blueprint(user_bp, url_prefix="/api/v1")
 app.register_blueprint(book_bp, url_prefix="/api/v1")
-
+app.register_blueprint(borrow_bp, url_prefix="/api/v1")
+app.register_blueprint(review_bp, url_prefix="/api/v1")
 
 @app.route("/")
 def home():
