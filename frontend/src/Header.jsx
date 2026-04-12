@@ -15,7 +15,7 @@ export default function CenteredTabs() {
       <Tabs value={value} onChange={handleChange} centered>
         <Tab label="Books" />
         <Tab label="Profile" />
-        <Tab label="Profile" />
+        <Tab label="Settings" />
         <Tab label="Help" />
       </Tabs>
     </Box>
