@@ -1,4 +1,5 @@
 from flask import Flask
+from flask_cors import CORS
 from backend.database import db
 import os
 
@@ -7,7 +8,7 @@ from backend.routes.book_routes import book_bp
 from backend.routes.borrow_routes import borrow_bp
 from backend.routes.review_route import review_bp
 
-# Importar todos os models para o SQLAlchemy criar as tabelas
+# Import models
 from backend.models.user import User
 from backend.models.book import Book
 from backend.models.borrow import Borrow
@@ -15,10 +16,11 @@ from backend.models.review import Review
 
 app = Flask(__name__)
 
-# Caminho absoluto para backend/instance/database.db
-BASE_DIR = os.path.abspath(os.path.dirname(__file__))
+# CORS — permitir pedidos do frontend Vite
+CORS(app, resources={r"/*": {"origins": "*"}})
 
-# garantir que a pasta instance existe
+# Caminho da DB
+BASE_DIR = os.path.abspath(os.path.dirname(__file__))
 INSTANCE_DIR = os.path.join(BASE_DIR, "instance")
 os.makedirs(INSTANCE_DIR, exist_ok=True)
 
@@ -29,7 +31,7 @@ app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
 
 db.init_app(app)
 
-# Registar rotas
+# Rotas
 app.register_blueprint(user_bp, url_prefix="/api/v1")
 app.register_blueprint(book_bp, url_prefix="/api/v1")
 app.register_blueprint(borrow_bp, url_prefix="/api/v1")
@@ -38,7 +40,6 @@ app.register_blueprint(review_bp, url_prefix="/api/v1")
 @app.route("/")
 def home():
     return {"message": "API is running"}
-
 
 if __name__ == "__main__":
     with app.app_context():
